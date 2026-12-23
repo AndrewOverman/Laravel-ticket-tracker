@@ -17,5 +17,5 @@ v1 includes:
 Deferred to v2: activity log, labels, attachments, email notifications (see 0007).
 
 ## Consequences
-- `ILIKE` is Postgres-only, so search tests need Postgres (see 0009 for the local database question).
+- `ILIKE` is Postgres-only, so search tests need Postgres (0009: Postgres is used locally too).
 - Attachments are out, so v1 needs no file storage.

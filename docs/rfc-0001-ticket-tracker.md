@@ -50,7 +50,7 @@ Priority: low, medium, high, urgent.
 ## Architecture
 - Laravel 13 with the official React starter kit: Inertia, React, TypeScript, Tailwind (0002).
 - Fortify handles authentication.
-- Postgres in CI and production. The local database is still open (0009).
+- PostgreSQL 18 everywhere: native via Homebrew locally (0009), and in CI and production.
 - `sync` queue: no background worker in v1 (0007).
 
 ## Testing strategy
@@ -69,6 +69,5 @@ Roadmap step 3. The CI gates are settled (0010). The hosting target is open (001
 - Email notifications in v1 (0007).
 
 ## Open questions
-- **Local database (0009):** install Docker for Sail and Postgres, use native Postgres, or use SQLite locally?
 - **Hosting (0011):** AWS as the roadmap plans, or $0 hosting on Render and Neon?
 - **PR #2 vs 0007:** the scaffold keeps every Fortify feature. Removing password reset and email verification is a v1 task.
