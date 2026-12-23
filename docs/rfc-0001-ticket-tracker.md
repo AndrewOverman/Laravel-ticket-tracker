@@ -27,7 +27,7 @@ Registration is open. With no email in v1, `php artisan app:reset-password {emai
 
 ## Domain model
 - **User**: from the starter kit, plus a role (admin or member).
-- **Ticket** (0005): title, description, `status`, `priority`, `reporter_id`, nullable `assignee_id`, soft deletes.
+- **Ticket** (0005, details in 0012): title, description, `status`, `priority`, nullable `reporter_id` and `assignee_id`, soft deletes.
 - **Comment** (0006): belongs to a ticket and an author.
 
 Status state machine (0005):
