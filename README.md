@@ -15,21 +15,34 @@ GitHub Actions, deployed to AWS.
 
 ## Run it locally
 
-Needs Docker Desktop, plus PHP 8.3+ and Composer on your Mac for the first install.
-The app runs in Docker through [Laravel Sail](https://laravel.com/docs/sail), with PostgreSQL.
+Needs PHP 8.3+, Composer, Node and npm, plus PostgreSQL 18 running natively on your Mac
+(decision [0009](docs/decisions/0009-local-database.md)). No Docker.
+
+**One-time PostgreSQL setup** with Homebrew:
 
 ```bash
-composer install                       # PHP dependencies, including Sail
-cp .env.example .env                   # local settings (DB points at the pgsql container)
-./vendor/bin/sail up -d                # start the app and PostgreSQL containers
-./vendor/bin/sail artisan key:generate
-./vendor/bin/sail artisan migrate
-./vendor/bin/sail npm install
-./vendor/bin/sail npm run dev          # Vite dev server for React (leave running)
+brew install postgresql@18
+brew services start postgresql@18      # runs in the background, and again after reboots
+echo 'export PATH="/opt/homebrew/opt/postgresql@18/bin:$PATH"' >> ~/.zshrc
+export PATH="/opt/homebrew/opt/postgresql@18/bin:$PATH"
+createdb laravel                       # development database
+createdb testing                       # test database (see phpunit.xml)
 ```
 
-Open http://localhost. Run the tests with `./vendor/bin/sail artisan test`; they use a
-separate `testing` database in the same PostgreSQL container.
+**App setup:**
+
+```bash
+composer install                       # PHP dependencies
+npm install                            # JavaScript dependencies
+cp .env.example .env                   # local settings; set DB_USERNAME to your macOS username
+php artisan key:generate
+php artisan migrate
+composer dev                           # app server, queue worker, logs and Vite (leave running)
+```
+
+Open http://localhost:8000. Run the tests with `php artisan test`. They use the separate
+`testing` database, so they never touch your development data. Run `npm run build` once
+first, because feature tests render pages that need the built frontend.
 
 ## How it's built
 See [AGENTS.md](AGENTS.md). Every feature goes grill, test, smallest change, verify.
