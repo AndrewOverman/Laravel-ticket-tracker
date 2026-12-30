@@ -70,4 +70,16 @@ class TicketTest extends TestCase
         $this->expectException(InvalidStatusTransition::class);
         $ticket->transitionTo(Status::Closed);
     }
+
+    public function test_ticket_belongs_to_reporter(): void
+    {
+        $user = User::factory()->create();
+        $ticket = Ticket::create([
+            'reporter_id' => $user->id,
+            'title' => 'Sample Ticket',
+            'description' => 'This is a sample ticket for testing.',
+        ]);
+
+        $this->assertTrue($user->is($ticket->reporter), 'Ticket reporter is not the user who created it.');
+    }
 }

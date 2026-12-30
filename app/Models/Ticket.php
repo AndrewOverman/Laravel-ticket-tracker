@@ -7,6 +7,7 @@ use App\Enums\Status;
 use App\Exceptions\InvalidStatusTransition;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Fillable(['reporter_id', 'title', 'description'])]
 class Ticket extends Model
@@ -37,5 +38,11 @@ class Ticket extends Model
 
         $this->status = $newStatus;
         $this->save();
+    }
+
+    /** @return BelongsTo<User, $this> */
+    public function reporter(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
     }
 }
