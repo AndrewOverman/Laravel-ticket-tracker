@@ -60,7 +60,7 @@ Priority: low, medium, high, urgent.
 - **CI gates** (0010): PHPUnit on Postgres with at least 80% coverage, Pint, Larastan level 7, `tsc`, frontend lint and format, production build.
 
 ## Deployment and operations
-Roadmap step 3. The CI gates are settled (0010). The hosting target is open (0011): AWS as the roadmap plans, or Render Free with Neon Free from the grill session. Branch protection and Dependabot follow 0008.
+Roadmap step 3. The CI gates are settled (0010), and how the workflow runs them (0013). CD waits for hosting. The hosting target is open (0011): AWS as the roadmap plans, or Render Free with Neon Free from the grill session. Branch protection and Dependabot follow 0008.
 
 ## Alternatives considered
 - Blade, Livewire, or a separate SPA with an API instead of Inertia + React (0002).
