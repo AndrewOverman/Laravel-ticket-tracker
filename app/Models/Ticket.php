@@ -5,13 +5,18 @@ namespace App\Models;
 use App\Enums\Priority;
 use App\Enums\Status;
 use App\Exceptions\InvalidStatusTransition;
+use Database\Factories\TicketFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Fillable(['reporter_id', 'title', 'description', 'assignee_id'])]
 class Ticket extends Model
 {
+    /** @use HasFactory<TicketFactory> */
+    use HasFactory;
+
     protected $attributes = [
         'priority' => 'medium',
         'status' => 'open',

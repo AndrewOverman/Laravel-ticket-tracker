@@ -46,26 +46,17 @@ class TicketTest extends TestCase
 
     public function test_allowed_status_transition_is_saved(): void
     {
-        $user = User::factory()->create();
-        $ticket = Ticket::create([
-            'reporter_id' => $user->id,
-            'title' => 'Sample Ticket',
-            'description' => 'This is a sample ticket for testing.',
-        ]);
+        $ticket = Ticket::factory()->create(['status' => Status::Open]);
 
         $ticket->transitionTo(Status::InProgress);
         $ticket->refresh();
+
         $this->assertSame(Status::InProgress, $ticket->status);
     }
 
     public function test_blocked_status_transition_throws(): void
     {
-        $user = User::factory()->create();
-        $ticket = Ticket::create([
-            'reporter_id' => $user->id,
-            'title' => 'Sample Ticket',
-            'description' => 'This is a sample ticket for testing.',
-        ]);
+        $ticket = Ticket::factory()->create(['status' => Status::Open]);
 
         $this->expectException(InvalidStatusTransition::class);
         $ticket->transitionTo(Status::Closed);
@@ -73,53 +64,31 @@ class TicketTest extends TestCase
 
     public function test_ticket_belongs_to_reporter(): void
     {
-        $user = User::factory()->create();
-        $ticket = Ticket::create([
-            'reporter_id' => $user->id,
-            'title' => 'Sample Ticket',
-            'description' => 'This is a sample ticket for testing.',
-        ]);
+        $reporter = User::factory()->create();
+        $ticket = Ticket::factory()->create(['reporter_id' => $reporter->id]);
 
-        $this->assertTrue($user->is($ticket->reporter), 'Ticket reporter is not the user who created it.');
+        $this->assertTrue($reporter->is($ticket->reporter), 'Ticket reporter is not the user who created it.');
     }
 
     public function test_ticket_can_be_assigned(): void
     {
-        $reporter = User::factory()->create();
         $assignee = User::factory()->create();
-        $ticket = Ticket::create([
-            'reporter_id' => $reporter->id,
-            'title' => 'Sample Ticket',
-            'description' => 'This is a sample ticket for testing.',
-            'assignee_id' => $assignee->id,
-        ]);
+        $ticket = Ticket::factory()->create(['assignee_id' => $assignee->id]);
 
         $this->assertTrue($assignee->is($ticket->assignee));
     }
 
     public function test_ticket_is_unassigned(): void
     {
-        $reporter = User::factory()->create();
-        $ticket = Ticket::create([
-            'reporter_id' => $reporter->id,
-            'title' => 'Sample Ticket',
-            'description' => 'This is a sample ticket for testing.',
-        ]);
+        $ticket = Ticket::factory()->create(['assignee_id' => null]);
 
         $this->assertNull($ticket->assignee);
     }
 
     public function test_deleting_assignee_unassigns_ticket(): void
     {
-        $reporter = User::factory()->create();
         $assignee = User::factory()->create();
-
-        $ticket = Ticket::create([
-            'reporter_id' => $reporter->id,
-            'title' => 'Sample Ticket',
-            'description' => 'This is a sample ticket for testing.',
-            'assignee_id' => $assignee->id,
-        ]);
+        $ticket = Ticket::factory()->create(['assignee_id' => $assignee->id]);
 
         $assignee->delete();
         $ticket->refresh();
@@ -130,16 +99,19 @@ class TicketTest extends TestCase
     public function test_deleting_reporter_keeps_ticket(): void
     {
         $reporter = User::factory()->create();
-
-        $ticket = Ticket::create([
-            'reporter_id' => $reporter->id,
-            'title' => 'Sample Ticket',
-            'description' => 'This is a sample ticket for testing.',
-        ]);
+        $ticket = Ticket::factory()->create(['reporter_id' => $reporter->id]);
 
         $reporter->delete();
         $ticket->refresh();
 
         $this->assertNull($ticket->reporter);
+    }
+
+    public function test_factory_creates_a_valid_ticket(): void
+    {
+        $ticket = Ticket::factory()->create();
+
+        $this->assertModelExists($ticket);
+        $this->assertNotNull($ticket->reporter);
     }
 }
