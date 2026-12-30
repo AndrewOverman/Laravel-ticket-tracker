@@ -114,4 +114,13 @@ class TicketTest extends TestCase
         $this->assertModelExists($ticket);
         $this->assertNotNull($ticket->reporter);
     }
+
+    public function test_deleted_ticket_is_kept_but_hidden_from_queries(): void
+    {
+        $ticket = Ticket::factory()->create();
+        $ticket->delete();
+
+        $this->assertSoftDeleted($ticket);
+        $this->assertNull(Ticket::find($ticket->id));
+    }
 }
