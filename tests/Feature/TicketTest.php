@@ -27,4 +27,19 @@ class TicketTest extends TestCase
         $this->assertSame(Priority::Medium, $ticket->priority);
         $this->assertSame(Status::Open, $ticket->status);
     }
+
+    public function test_status_cannot_be_mass_assigned(): void
+    {
+        $user = User::factory()->create();
+        $ticket = Ticket::create([
+            'reporter_id' => $user->id,
+            'title' => 'Sample Ticket',
+            'description' => 'This is a sample ticket for testing.',
+            'status' => Status::Closed->value,
+        ]);
+
+        $ticket->refresh();
+
+        $this->assertSame(Status::Open, $ticket->status);
+    }
 }
