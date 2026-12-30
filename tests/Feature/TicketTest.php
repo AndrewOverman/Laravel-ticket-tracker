@@ -108,4 +108,38 @@ class TicketTest extends TestCase
 
         $this->assertNull($ticket->assignee);
     }
+
+    public function test_deleting_assignee_unassigns_ticket(): void
+    {
+        $reporter = User::factory()->create();
+        $assignee = User::factory()->create();
+
+        $ticket = Ticket::create([
+            'reporter_id' => $reporter->id,
+            'title' => 'Sample Ticket',
+            'description' => 'This is a sample ticket for testing.',
+            'assignee_id' => $assignee->id,
+        ]);
+
+        $assignee->delete();
+        $ticket->refresh();
+
+        $this->assertNull($ticket->assignee);
+    }
+
+    public function test_deleting_reporter_keeps_ticket(): void
+    {
+        $reporter = User::factory()->create();
+
+        $ticket = Ticket::create([
+            'reporter_id' => $reporter->id,
+            'title' => 'Sample Ticket',
+            'description' => 'This is a sample ticket for testing.',
+        ]);
+
+        $reporter->delete();
+        $ticket->refresh();
+
+        $this->assertNull($ticket->reporter);
+    }
 }

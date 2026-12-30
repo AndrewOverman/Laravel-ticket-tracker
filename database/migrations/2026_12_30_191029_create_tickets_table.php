@@ -13,12 +13,12 @@ return new class extends Migration
     {
         Schema::create('tickets', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('reporter_id')->constrained('users');
+            $table->foreignId('reporter_id')->nullable()->constrained('users')->nullOnDelete();
             $table->string('title');
             $table->text('description');
             $table->string('priority')->default('medium');
             $table->string('status')->default('open');
-            $table->foreignId('assignee_id')->nullable()->constrained('users');
+            $table->foreignId('assignee_id')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamps();
         });
     }
