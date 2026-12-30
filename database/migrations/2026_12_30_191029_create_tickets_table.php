@@ -18,6 +18,7 @@ return new class extends Migration
             $table->text('description');
             $table->string('priority')->default('medium');
             $table->string('status')->default('open');
+            $table->foreignId('assignee_id')->nullable()->constrained('users');
             $table->timestamps();
         });
     }

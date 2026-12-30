@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['reporter_id', 'title', 'description'])]
+#[Fillable(['reporter_id', 'title', 'description', 'assignee_id'])]
 class Ticket extends Model
 {
     protected $attributes = [
@@ -42,6 +42,12 @@ class Ticket extends Model
 
     /** @return BelongsTo<User, $this> */
     public function reporter(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    /** @return BelongsTo<User, $this> */
+    public function assignee(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }

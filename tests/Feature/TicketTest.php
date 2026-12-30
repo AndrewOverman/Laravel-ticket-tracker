@@ -82,4 +82,30 @@ class TicketTest extends TestCase
 
         $this->assertTrue($user->is($ticket->reporter), 'Ticket reporter is not the user who created it.');
     }
+
+    public function test_ticket_can_be_assigned(): void
+    {
+        $reporter = User::factory()->create();
+        $assignee = User::factory()->create();
+        $ticket = Ticket::create([
+            'reporter_id' => $reporter->id,
+            'title' => 'Sample Ticket',
+            'description' => 'This is a sample ticket for testing.',
+            'assignee_id' => $assignee->id,
+        ]);
+
+        $this->assertTrue($assignee->is($ticket->assignee));
+    }
+
+    public function test_ticket_is_unassigned(): void
+    {
+        $reporter = User::factory()->create();
+        $ticket = Ticket::create([
+            'reporter_id' => $reporter->id,
+            'title' => 'Sample Ticket',
+            'description' => 'This is a sample ticket for testing.',
+        ]);
+
+        $this->assertNull($ticket->assignee);
+    }
 }
