@@ -28,14 +28,18 @@ Adapted from [andrej-karpathy-skills](https://github.com/forrestchang/andrej-kar
 They bias toward caution over speed. For trivial changes, use judgment.
 
 ### 1. Think before coding
+
 Don't assume. Don't hide confusion. Surface trade-offs.
+
 - State assumptions explicitly. If uncertain, ask.
 - If there are several interpretations, present them; don't pick silently.
 - If a simpler approach exists, say so. Push back when warranted.
 - If something is unclear, stop, name what's confusing, and ask.
 
 ### 2. Simplicity first
+
 Minimum code that solves the problem. Nothing speculative.
+
 - No features beyond what was asked.
 - No abstractions for single-use code.
 - No flexibility or configurability that wasn't requested.
@@ -43,7 +47,9 @@ Minimum code that solves the problem. Nothing speculative.
 - If 200 lines could be 50, rewrite it.
 
 ### 3. Surgical changes
+
 Touch only what you must. Clean up only your own mess.
+
 - Don't "improve" adjacent code, comments or formatting.
 - Don't refactor things that aren't broken. Match existing style.
 - Mention unrelated dead code; don't delete it.
@@ -52,7 +58,9 @@ Touch only what you must. Clean up only your own mess.
 Every changed line should trace directly to the task.
 
 ### 4. Goal-driven execution
+
 Define success criteria, then loop until verified.
+
 - "Add validation" becomes "write tests for invalid input, then make them pass".
 - "Fix the bug" becomes "write a test that reproduces it, then make it pass".
 - "Refactor X" becomes "tests pass before and after".
