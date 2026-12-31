@@ -16,8 +16,35 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.5'
+          coverage: pcov
       - run: composer install --no-progress --prefer-dist -n
+      - name: Copy .env
+        run: cp .env.example .env
+      - name: Generate application key
+        run: php artisan key:generate
       - name: Pint
         run: vendor/bin/pint --test
       - name: Larastan
         run: vendor/bin/phpstan analyse --memory-limit=1G --no-progress
+      - name: PHPUnit
+        run: php artisan test --coverage --min=80
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: password
+          POSTGRES_DB: testing
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DB_CONNECTION: pgsql
+      DB_HOST: localhost
+      DB_PORT: 5432
+      DB_USERNAME: postgres
+      DB_PASSWORD: password
